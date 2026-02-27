@@ -1,0 +1,19 @@
+# Srclight / Codelight index
+.srclight/
+.codelight/
+
+# Build
+build/
+cmake-build-*/
+out/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
