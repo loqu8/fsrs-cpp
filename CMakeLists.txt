@@ -1,5 +1,11 @@
-# fsrs-cpp — Pure C++20 FSRS-6 spaced repetition scheduler
-# Zero external dependencies. MIT license.
+cmake_minimum_required(VERSION 3.20)
+project(fsrs-cpp
+    VERSION 0.1.0
+    DESCRIPTION "Pure C++20 FSRS-6 spaced repetition scheduler"
+    LANGUAGES CXX
+)
+
+# fsrs-cpp — Zero external dependencies. MIT license.
 # Source: clean-room port from FSRS-6 published formulas (Ye, 2024)
 
 add_library(fsrs STATIC
@@ -22,7 +28,15 @@ endif()
 # Must be PIC when linked into shared CAPI libs
 set_target_properties(fsrs PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-# Install target (required by NomadBuilderTargets export set)
-install(TARGETS fsrs EXPORT NomadBuilderTargets
+# Install
+install(TARGETS fsrs EXPORT FsrsCppTargets
     ARCHIVE DESTINATION lib
+)
+
+install(DIRECTORY include/fsrs DESTINATION include)
+
+install(EXPORT FsrsCppTargets
+    FILE FsrsCppTargets.cmake
+    NAMESPACE fsrs::
+    DESTINATION lib/cmake/fsrs-cpp
 )
